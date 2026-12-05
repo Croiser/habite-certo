@@ -39,6 +39,8 @@ header.nav{position:fixed;top:14px;left:0;right:0;z-index:50}
 .brand small{display:block;font-weight:500;font-size:.62rem;letter-spacing:.14em;color:var(--sky);text-transform:uppercase}
 .nav ul{display:flex;gap:26px;list-style:none;font-size:.92rem;color:var(--muted)}
 .nav ul a:hover{color:#fff}
+.nav ul a{white-space:nowrap}
+@media (max-width:1100px){.nav ul{gap:18px}}
 .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;border-radius:999px;padding:14px 24px;transition:transform .2s,box-shadow .2s;cursor:pointer;border:0;font-size:1rem;font-family:inherit}
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:linear-gradient(135deg,var(--yellow),#FFB000);color:#1A1300;box-shadow:0 8px 30px rgba(255,201,60,.35)}
@@ -187,9 +189,6 @@ footer li{list-style:none;margin-bottom:6px}
   footer .cols{grid-template-columns:1fr}
 }
 @media (max-width:720px){
-  .nav ul{display:none;position:absolute;top:70px;left:16px;right:16px;flex-direction:column;padding:20px;gap:14px;border-radius:20px;background:rgba(11,37,69,.92);backdrop-filter:blur(20px);border:1px solid var(--stroke)}
-  .nav ul.open{display:flex}
-  .menu-btn{display:block}
   .nav .bar .btn-sm{display:none}
   .pain,.services,.stats,.opts,.checks{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
@@ -287,3 +286,26 @@ footer li{list-style:none;margin-bottom:6px}
 /* logotipo oficial no topo */
 .brand img{height:48px;width:auto}
 @media (max-width:640px){.brand img{height:40px}}
+
+/* menu vira botão abaixo de 1000px (antes "Como funciona" quebrava em 2 linhas) */
+@media (max-width:1000px){
+  .nav ul{display:none;position:absolute;top:70px;left:16px;right:16px;flex-direction:column;padding:20px;gap:14px;border-radius:20px;background:rgba(11,37,69,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--stroke)}
+  .nav ul.open{display:flex}
+  .menu-btn{display:block;padding:4px 8px;cursor:pointer}
+  .nav .bar .btn-sm{margin-left:auto;margin-right:10px}
+}
+
+/* quiz: voltar / refazer */
+.q-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.q-nav button{background:none;border:0;color:var(--muted);font:600 .92rem Montserrat,system-ui,sans-serif;cursor:pointer;padding:8px 4px;border-radius:8px}
+.q-nav button:hover{color:#fff}
+.q-nav button[hidden]{display:none}
+.q-reset{margin-left:auto}
+.opt[aria-pressed="true"]{border-color:var(--sky);background:rgba(90,176,255,.16)}
+.q-step h3:focus{outline:none}
+
+/* hero: entrada só com CSS (não depende de JS; ajuda o LCP) */
+.intro{animation:intro .8s cubic-bezier(.2,.7,.2,1) backwards}
+.intro.d1{animation-delay:.1s}.intro.d2{animation-delay:.2s}.intro.d3{animation-delay:.3s}
+@keyframes intro{from{opacity:0;transform:translateY(28px)}}
+@media (prefers-reduced-motion:reduce){.intro{animation:none}}

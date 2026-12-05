@@ -55,10 +55,11 @@ No ar em https://habitecerto.dodile.com.br · Repositório: https://github.com/C
 - [ ] Converter posts reais do Instagram em artigos do blog
 - [ ] Google Business Profile vinculado ao site
 - [ ] Enviar `sitemap.xml` ao Google Search Console
-- [ ] Melhorias menores da auditoria: menu quebra em ~800px, quiz sem voltar/recomeçar, hero invisível sem JS, domínio próprio
+- [ ] Domínio próprio (hoje é subdomínio de dodile.com.br)
 - [x] CREA real (CREA-PR 136651/D) no site e no JSON-LD
 - [x] Auditoria aplicada: removidos depoimentos fictícios, números provisórios, "resultado garantido", prazo de 24h e Financiamento CAIXA
 - [x] Cabeçalhos de segurança (CSP, HSTS, X-Frame-Options, Permissions-Policy) no ar
+- [x] Menu vira botão ☰ abaixo de 1000px; quiz com Voltar/Refazer; hero com animação só em CSS (aparece sem JS) + fallback `<noscript>` para `.reveal`
 - [x] Montserrat auto-hospedada em todo o site (sem Google Fonts, LGPD)
 - [x] Logo oficial no topo e favicons (ico, png, apple-touch-icon)
 - [x] `og-image.png` refeita com o logo oficial (meta usa `?v=2`; ao trocar a imagem, subir a versão em `build.mjs`)

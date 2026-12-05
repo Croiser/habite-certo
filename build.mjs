@@ -56,6 +56,7 @@ ${keywords ? `<meta name="keywords" content="${esc(keywords)}">\n` : ''}<link re
 <link rel="alternate" type="application/rss+xml" title="Blog Habite Certo" href="/blog/feed.xml">
 <link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 ${ldTags}
 </head>
 <body>
