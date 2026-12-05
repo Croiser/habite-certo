@@ -49,7 +49,6 @@ No ar em https://habitecerto.dodile.com.br · Repositório: https://github.com/C
 - [ ] Trocar a senha do Nginx Proxy Manager (exposta em chat)
 - [ ] Foto profissional do Giovani (hoje o card "Quem assina" usa o logo) e fotos reais de obras para reativar o portfólio (oculto em `src/pages/home.html`)
 - [ ] Logo em vetor (SVG) para substituir o PNG recortado
-- [ ] Refazer `og-image.png` com o logo oficial
 - [ ] Decidir sobre `aggregateRating` (5,0/8) no JSON-LD: manter sincronizado com o Google ou remover
 - [ ] Depoimentos reais com autorização (hoje a seção só aponta para as avaliações do Google)
 - [ ] Giovani revisar textos das landing pages e dos 4 posts (rascunhos sem dados inventados)
@@ -61,6 +60,7 @@ No ar em https://habitecerto.dodile.com.br · Repositório: https://github.com/C
 - [x] Auditoria aplicada: removidos depoimentos fictícios, números provisórios, "resultado garantido", prazo de 24h e Financiamento CAIXA
 - [x] Cabeçalhos de segurança (CSP, HSTS, X-Frame-Options, Permissions-Policy) no ar
 - [x] Logo oficial no topo e favicons (ico, png, apple-touch-icon)
+- [x] `og-image.png` refeita com o logo oficial (meta usa `?v=2`; ao trocar a imagem, subir a versão em `build.mjs`)
 - [x] Limpar projeto `habitecerto-up` e volume `habitecerto_site` na VPS
 - [x] Domínio habitecerto.dodile.com.br + DNS + HTTPS
 - [x] og-image.png, sitemap.xml, robots.txt, 404
