@@ -28,6 +28,7 @@ No ar em https://habitecerto.dodile.com.br · Repositório: https://github.com/C
 - Portas fora de 80/443 não são acessíveis de fora (firewall); só o NPM alcança a 3200.
 - Atualizar o site: `git push` na `main` e reiniciar o projeto `habitecerto` (operação `vps_docker_restart`); o `builder` reroda e o nginx serve o conteúdo novo. O restart não espera o builder: se o `nginx.conf` mudou, reinicie 2 vezes para o nginx carregar a conf nova. A API às vezes devolve erro 500 mesmo reiniciando; confira com `vps_docker_containers`.
 - Limites da API Hostinger: `vps_docker_create` aceita no máximo 8192 caracteres de compose e NÃO faz `docker build` (por isso o container `builder`). Não existe upload de arquivos nem exec; transcrever arquivos grandes pela conversa corrompe base64 (já causou 502).
+- CSS/JS têm cache de 7 dias: `build.mjs` acrescenta `?v=<hash do conteúdo>` em `style.css` e `app.js`, então o navegador baixa a versão nova sozinho a cada deploy.
 - `nginx.conf` define os cabeçalhos de segurança (CSP com `script-src 'self'`, HSTS, X-Frame-Options, Permissions-Policy). Sem JS inline nem `onclick`. Não use `add_header` dentro de `location` (anula os do server).
 - Nunca guardar credenciais no repositório nem em chat. A senha do NPM foi exposta na conversa e deve ser trocada.
 

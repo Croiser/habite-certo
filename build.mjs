@@ -3,6 +3,11 @@ import path from 'node:path';
 import { marked } from 'marked';
 import matter from 'gray-matter';
 import { lpBody } from './lp.mjs';
+import crypto from 'node:crypto';
+
+// cache-busting: o nginx manda guardar /assets/ por 7 dias, então o endereço muda quando o conteúdo muda
+const ver = f => crypto.createHash('sha1').update(fs.readFileSync(path.join('public', f))).digest('hex').slice(0, 8);
+const CSS_V = ver('assets/style.css'), JS_V = ver('assets/app.js');
 
 const SITE = 'https://habitecerto.dodile.com.br';
 const WA = '5545999960366';
@@ -55,7 +60,7 @@ ${keywords ? `<meta name="keywords" content="${esc(keywords)}">\n` : ''}<link re
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Blog Habite Certo" href="/blog/feed.xml">
 <link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=${CSS_V}">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 ${ldTags}
 </head>
@@ -70,7 +75,7 @@ ${body}
 </main>
 
 ${footer}
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=${JS_V}" defer></script>
 </body>
 </html>
 `;
