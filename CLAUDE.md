@@ -1,7 +1,7 @@
 # Habite Certo — Site institucional
 
 Site de alta conversão + SEO local para a **Habite Certo Engenharia e Regularizações** (Foz do Iguaçu - PR).
-Responsável técnico: Eng. Civil Giovani. Instagram: @habite.certo. WhatsApp: +55 45 99996-0366.
+Responsável técnico: Eng. Civil Giovani Geraldo da Silva, CREA-PR 136651/D (Foz do Iguaçu e oeste do PR). Instagram: @habite.certo. WhatsApp: +55 45 99996-0366.
 No ar em https://habitecerto.dodile.com.br · Repositório: https://github.com/Croiser/habite-certo (branch `main`).
 
 ## Stack
@@ -10,22 +10,25 @@ No ar em https://habitecerto.dodile.com.br · Repositório: https://github.com/C
 - Landing pages de serviço: `content/servicos/*.md` (frontmatter: slug, title, description, h1, lead, promise, benefits, steps, faq, related, waMsg). Layout em `lp.mjs`.
 - Blog: `content/blog/*.md` (frontmatter: slug, title, description, date, read, tags; `draft: true` oculta). Gera `/blog/`, posts e `/blog/feed.xml`.
 - `build.mjs` também gera `sitemap.xml`, `robots.txt`, `404.html`, JSON-LD (Service, FAQPage, BlogPosting, BreadcrumbList).
-- CSS/JS/imagens em `public/` (`assets/style.css`, `assets/app.js`, `og-image.png`, `favicon.svg`). `legacy/` = versão antiga de arquivo único (fora do build).
-- Fontes: Montserrat (títulos) + Inter (texto). Visual: glassmorphism, azul-marinho, scroll reveal, tilt 3D, contadores.
+- CSS/JS/imagens em `public/` (`assets/style.css`, `assets/app.js`, `og-image.png`, `assets/logo-habite-certo.png`, `favicon.ico`, `favicon-48.png`, `favicon-512.png`, `apple-touch-icon.png`). `legacy/` = versão antiga de arquivo único (fora do build).
+- Fontes: Montserrat (títulos) + Inter (texto). Visual: glassmorphism, azul-marinho, scroll reveal, tilt 3D (desligados com `prefers-reduced-motion`). Logo oficial no topo (`src/partials/nav.html`, reaproveitado nas landing pages).
 - Atenção YAML: textos com `: ` no frontmatter precisam de aspas.
+- Auditoria completa (notas, top 10, roadmap): `docs/AUDITORIA.md`.
+- Regra de conteúdo: nada de depoimentos, números, prazos ou garantias que não sejam comprovados pelo cliente.
 
 ## Páginas no ar
 - `/` home · `/blog/` (4 posts-modelo)
-- Landing pages: `/regularizacao-de-imoveis/`, `/averbacao-de-construcao/`, `/habite-se/`, `/laudos-tecnicos/`, `/financiamento-caixa/`, `/execucao-de-obras/`, `/projetos-e-acessibilidade/` (menu enxuto, hero com cartão de diagnóstico, benefícios, 4 passos, FAQ, CTA e barra fixa de WhatsApp no celular).
+- Landing pages: `/regularizacao-de-imoveis/`, `/averbacao-de-construcao/`, `/habite-se/`, `/laudos-tecnicos/`, `/execucao-de-obras/`, `/projetos-e-acessibilidade/` (menu enxuto, hero com cartão de diagnóstico, benefícios, 4 passos, FAQ, CTA e barra fixa de WhatsApp no celular).
 
 ## Infra (VPS Hostinger)
 - VPS id `1386409` (AlmaLinux 10, IP `187.77.45.37`), compartilhada com ~15 outros apps. Não mexer nos demais projetos Docker.
 - DNS: registro A `habitecerto` -> `187.77.45.37` na zona `dodile.com.br` (Hostinger DNS).
 - Projeto Docker `habitecerto` (via MCP/API Hostinger): serviço `builder` (node:22-alpine) clona o GitHub, roda `npm ci` + `node build.mjs`, copia `dist/` para o volume `dist` e `nginx.conf` para o volume `conf`; serviço `site` (nginx:alpine, container `habitecerto-site`) serve o volume na porta host `3200`.
-- HTTPS: Nginx Proxy Manager (`npm.dodile.com.br`) tem um Proxy Host `habitecerto.dodile.com.br` -> `http://187.77.45.37:3200` com Let's Encrypt + Force SSL (criado pelo usuário).
+- HTTPS: Nginx Proxy Manager (`npm.dodile.com.br`) tem um Proxy Host `habitecerto.dodile.com.br` -> `http://187.77.45.37:3200` com Let's Encrypt (criado pelo usuário). ATENÇÃO: o Force SSL ainda não está ativo, `http://` responde 200 sem redirecionar.
 - Portas fora de 80/443 não são acessíveis de fora (firewall); só o NPM alcança a 3200.
-- Atualizar o site: `git push` na `main` e reiniciar o projeto `habitecerto` (operação `vps_docker_restart`); o `builder` reroda e o nginx serve o conteúdo novo.
+- Atualizar o site: `git push` na `main` e reiniciar o projeto `habitecerto` (operação `vps_docker_restart`); o `builder` reroda e o nginx serve o conteúdo novo. O restart não espera o builder: se o `nginx.conf` mudou, reinicie 2 vezes para o nginx carregar a conf nova. A API às vezes devolve erro 500 mesmo reiniciando; confira com `vps_docker_containers`.
 - Limites da API Hostinger: `vps_docker_create` aceita no máximo 8192 caracteres de compose e NÃO faz `docker build` (por isso o container `builder`). Não existe upload de arquivos nem exec; transcrever arquivos grandes pela conversa corrompe base64 (já causou 502).
+- `nginx.conf` define os cabeçalhos de segurança (CSP com `script-src 'self'`, HSTS, X-Frame-Options, Permissions-Policy). Sem JS inline nem `onclick`. Não use `add_header` dentro de `location` (anula os do server).
 - Nunca guardar credenciais no repositório nem em chat. A senha do NPM foi exposta na conversa e deve ser trocada.
 
 ## Identidade
@@ -34,7 +37,7 @@ No ar em https://habitecerto.dodile.com.br · Repositório: https://github.com/C
 
 ## SEO
 - Palavra-chave principal: "regularização de imóveis Foz do Iguaçu".
-- Secundárias: averbação de construção, Habite-se Foz do Iguaçu, engenheiro civil Foz do Iguaçu, laudo técnico, financiamento CAIXA construção.
+- Secundárias: averbação de construção, Habite-se Foz do Iguaçu, engenheiro civil Foz do Iguaçu, laudo técnico, Habite-se/CVCO, acessibilidade PCD. (Financiamento CAIXA foi removido do site.)
 - JSON-LD: ProfessionalService/LocalBusiness + FAQPage (manter FAQ visível e schema sincronizados). Canonical/og:url já em habitecerto.dodile.com.br.
 
 ## Conversão
@@ -42,16 +45,24 @@ No ar em https://habitecerto.dodile.com.br · Repositório: https://github.com/C
 - Quiz de diagnóstico (3 perguntas) na home envia respostas no WhatsApp.
 
 ## Pendências (TODO)
+- [ ] Ativar Force SSL + HSTS no Proxy Host do Nginx Proxy Manager (`http://` ainda não redireciona)
 - [ ] Trocar a senha do Nginx Proxy Manager (exposta em chat)
-- [ ] Número do CREA real (buscar "CREA-PR 000000" em `src/pages/home.html` e `src/partials/footer.html`)
-- [ ] Foto do Giovani e fotos reais de obras (hero, portfólio)
-- [ ] Números reais na faixa de estatísticas (hoje: 100%, 6+, 50+, 24h são provisórios)
+- [ ] Foto profissional do Giovani (hoje o card "Quem assina" usa o logo) e fotos reais de obras para reativar o portfólio (oculto em `src/pages/home.html`)
+- [ ] Logo em vetor (SVG) para substituir o PNG recortado
+- [ ] Refazer `og-image.png` com o logo oficial
+- [ ] Decidir sobre `aggregateRating` (5,0/8) no JSON-LD: manter sincronizado com o Google ou remover
+- [ ] Depoimentos reais com autorização (hoje a seção só aponta para as avaliações do Google)
 - [ ] Giovani revisar textos das landing pages e dos 4 posts (rascunhos sem dados inventados)
 - [ ] Converter posts reais do Instagram em artigos do blog
 - [ ] Google Business Profile vinculado ao site
 - [ ] Enviar `sitemap.xml` ao Google Search Console
+- [ ] Melhorias menores da auditoria: menu quebra em ~800px, quiz sem voltar/recomeçar, hero invisível sem JS, Google Fonts auto-hospedadas (LGPD), domínio próprio
+- [x] CREA real (CREA-PR 136651/D) no site e no JSON-LD
+- [x] Auditoria aplicada: removidos depoimentos fictícios, números provisórios, "resultado garantido", prazo de 24h e Financiamento CAIXA
+- [x] Cabeçalhos de segurança (CSP, HSTS, X-Frame-Options, Permissions-Policy) no ar
+- [x] Logo oficial no topo e favicons (ico, png, apple-touch-icon)
 - [x] Limpar projeto `habitecerto-up` e volume `habitecerto_site` na VPS
 - [x] Domínio habitecerto.dodile.com.br + DNS + HTTPS
 - [x] og-image.png, sitemap.xml, robots.txt, 404
-- [x] Landing pages por serviço (todas as 7 frentes) e blog com 4 posts-modelo
+- [x] Landing pages por serviço (6 frentes) e blog com 4 posts-modelo
 - [x] Repositório GitHub e deploy na VPS via container builder
