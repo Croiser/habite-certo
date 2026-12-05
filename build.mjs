@@ -45,11 +45,11 @@ ${keywords ? `<meta name="keywords" content="${esc(keywords)}">\n` : ''}<link re
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/og-image.png">
+<meta property="og:image" content="${SITE}/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${SITE}/og-image.png">
+<meta name="twitter:image" content="${SITE}/og-image.png?v=2">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -142,7 +142,7 @@ ${more.length ? `<section class="page-body"><div class="wrap narrow"><div class=
 ${cta('Seu imóvel está regular?', 'Mande a matrícula ou o IPTU pelo WhatsApp e receba uma orientação do engenheiro, sem compromisso.', msg)}`;
   write(`blog/${post.slug}/index.html`, layout({
     title: `${post.title} | Habite Certo`, description: post.description, urlPath: p, body, ogType: 'article',
-    ld: [breadcrumbLd(trail), { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.description, datePublished: new Date(post.date).toISOString(), dateModified: new Date(post.updated || post.date).toISOString(), mainEntityOfPage: SITE + p, image: SITE + '/og-image.png', author: { '@type': 'Person', name: 'Giovani', jobTitle: 'Engenheiro Civil' }, publisher: { '@type': 'Organization', name: 'Habite Certo Engenharia e Regularizações', url: SITE + '/' } }],
+    ld: [breadcrumbLd(trail), { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.description, datePublished: new Date(post.date).toISOString(), dateModified: new Date(post.updated || post.date).toISOString(), mainEntityOfPage: SITE + p, image: SITE + '/og-image.png', author: { '@type': 'Person', name: 'Giovani Geraldo da Silva', jobTitle: 'Engenheiro Civil' }, publisher: { '@type': 'Organization', name: 'Habite Certo Engenharia e Regularizações', url: SITE + '/' } }],
   }));
   urls.push([p, new Date(post.updated || post.date).toISOString().slice(0, 10), '0.7']);
 }
