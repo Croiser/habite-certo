@@ -11,7 +11,7 @@ No ar em https://habitecerto.dodile.com.br · Repositório: https://github.com/C
 - Blog: `content/blog/*.md` (frontmatter: slug, title, description, date, read, tags; `draft: true` oculta). Gera `/blog/`, posts e `/blog/feed.xml`.
 - `build.mjs` também gera `sitemap.xml`, `robots.txt`, `404.html`, JSON-LD (Service, FAQPage, BlogPosting, BreadcrumbList).
 - CSS/JS/imagens em `public/` (`assets/style.css`, `assets/app.js`, `og-image.png`, `assets/logo-habite-certo.png`, `favicon.ico`, `favicon-48.png`, `favicon-512.png`, `apple-touch-icon.png`). `legacy/` = versão antiga de arquivo único (fora do build).
-- Fontes: Montserrat (títulos) + Inter (texto). Visual: glassmorphism, azul-marinho, scroll reveal, tilt 3D (desligados com `prefers-reduced-motion`). Logo oficial no topo (`src/partials/nav.html`, reaproveitado nas landing pages).
+- Fonte: Montserrat em todo o site, hospedada em `public/assets/fonts/` (woff2 variável 400–900, latin + latin-ext, licença OFL). Sem Google Fonts: a CSP só permite `font-src 'self'`. Visual: glassmorphism, azul-marinho, scroll reveal, tilt 3D (desligados com `prefers-reduced-motion`). Logo oficial no topo (`src/partials/nav.html`, reaproveitado nas landing pages).
 - Atenção YAML: textos com `: ` no frontmatter precisam de aspas.
 - Auditoria completa (notas, top 10, roadmap): `docs/AUDITORIA.md`.
 - Regra de conteúdo: nada de depoimentos, números, prazos ou garantias que não sejam comprovados pelo cliente.
@@ -55,10 +55,11 @@ No ar em https://habitecerto.dodile.com.br · Repositório: https://github.com/C
 - [ ] Converter posts reais do Instagram em artigos do blog
 - [ ] Google Business Profile vinculado ao site
 - [ ] Enviar `sitemap.xml` ao Google Search Console
-- [ ] Melhorias menores da auditoria: menu quebra em ~800px, quiz sem voltar/recomeçar, hero invisível sem JS, Google Fonts auto-hospedadas (LGPD), domínio próprio
+- [ ] Melhorias menores da auditoria: menu quebra em ~800px, quiz sem voltar/recomeçar, hero invisível sem JS, domínio próprio
 - [x] CREA real (CREA-PR 136651/D) no site e no JSON-LD
 - [x] Auditoria aplicada: removidos depoimentos fictícios, números provisórios, "resultado garantido", prazo de 24h e Financiamento CAIXA
 - [x] Cabeçalhos de segurança (CSP, HSTS, X-Frame-Options, Permissions-Policy) no ar
+- [x] Montserrat auto-hospedada em todo o site (sem Google Fonts, LGPD)
 - [x] Logo oficial no topo e favicons (ico, png, apple-touch-icon)
 - [x] `og-image.png` refeita com o logo oficial (meta usa `?v=2`; ao trocar a imagem, subir a versão em `build.mjs`)
 - [x] Limpar projeto `habitecerto-up` e volume `habitecerto_site` na VPS
