@@ -96,6 +96,11 @@ const readDir = d => fs.readdirSync(path.join(ROOT, d)).filter(f => f.endsWith('
   const { data, content } = matter(rd(d, f));
   return { ...data, html: marked.parse(content), file: f, src: path.posix.join(d, f) };
 });
+// o builder da VPS clona com --depth 1: busca o histórico para as datas do sitemap ficarem corretas
+try {
+  if (execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() === 'true')
+    execFileSync('git', ['fetch', '--unshallow', '--quiet'], { cwd: ROOT, stdio: 'ignore', timeout: 60000 });
+} catch { /* sem rede ou sem git: segue com a data do build */ }
 // data da última alteração (git) dos arquivos de origem, para o <lastmod> do sitemap; sem git, usa a data do build
 const gitDate = (...files) => {
   try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || null; }
