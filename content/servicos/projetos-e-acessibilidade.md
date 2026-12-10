@@ -2,7 +2,7 @@
 slug: projetos-e-acessibilidade
 order: 7
 nav: Projetos e acessibilidade PCD
-title: Projetos Arquitetônicos e Acessibilidade PCD em Foz do Iguaçu | Habite Certo
+title: Projetos e Acessibilidade em Foz do Iguaçu | Habite Certo
 description: Projetos arquitetônicos residenciais e comerciais e adequação de acessibilidade PCD (NBR 9050) em Foz do Iguaçu, com aprovação na prefeitura e ART.
 keywords: projeto arquitetônico Foz do Iguaçu, acessibilidade PCD NBR 9050, banheiro PCD projeto, aprovação de projeto prefeitura Foz do Iguaçu
 eyebrow: Serviço

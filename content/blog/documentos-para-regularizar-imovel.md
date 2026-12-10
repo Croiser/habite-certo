@@ -3,6 +3,7 @@ slug: documentos-para-regularizar-imovel
 title: "Documentos para regularizar um imóvel: lista para começar"
 description: Quais documentos separar antes de procurar um engenheiro para regularizar o seu imóvel, e como juntar tudo sem complicação.
 date: 2026-11-02
+updated: 2026-12-09
 read: 3
 tags: [Documentação]
 ---
@@ -13,8 +14,8 @@ Antes mesmo de contratar qualquer serviço, você pode adiantar muito o processo
 
 - **Matrícula atualizada** do Cartório de Registro de Imóveis.
 - **Carnê do IPTU** do ano atual.
-- **Projeto aprovado** na prefeitura, se existir.
-- **Habite-se**, se existir.
+- **[Projeto aprovado](/projetos-e-acessibilidade/)** na prefeitura, se existir.
+- **[Habite-se](/habite-se/)**, se existir. Não sabe a diferença para a averbação? Leia [averbação x Habite-se](/blog/averbacao-x-habite-se/).
 - Fotos da construção atual (frente, fundos, laterais).
 
 ## Documentos pessoais

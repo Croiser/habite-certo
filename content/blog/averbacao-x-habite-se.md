@@ -3,6 +3,7 @@ slug: averbacao-x-habite-se
 title: "Averbação x Habite-se: qual a diferença?"
 description: Habite-se e averbação são coisas diferentes, mas andam juntas. Entenda o papel de cada uma e em que ordem fazer.
 date: 2026-11-04
+updated: 2026-12-09
 read: 3
 tags: [Documentação]
 ---
@@ -19,7 +20,7 @@ tags: [Documentação]
 
 ## Em que ordem
 
-1. Projeto aprovado na prefeitura.
+1. [Projeto aprovado](/projetos-e-acessibilidade/) na prefeitura.
 2. Obra executada conforme o projeto.
 3. **Habite-se** emitido.
 4. **Averbação** da construção na matrícula.
@@ -28,6 +29,6 @@ O Habite-se normalmente é um dos documentos exigidos para averbar. Sem a averba
 
 ## Por que as duas importam
 
-Para **vender, financiar ou inventariar** um imóvel, compradores, bancos e cartórios costumam exigir a matrícula com a construção averbada. Ter só o Habite-se, sem averbar, deixa o processo incompleto.
+Para **vender, financiar ou inventariar** um imóvel, compradores, bancos e cartórios costumam exigir a matrícula com a construção averbada. Ter só o Habite-se, sem averbar, deixa o processo incompleto. Se não sabe em que situação está o seu, veja [como saber se o imóvel está irregular](/blog/como-saber-se-seu-imovel-esta-irregular/).
 
 Saiba mais sobre cada serviço: [Habite-se](/habite-se/) e [averbação de construção](/averbacao-de-construcao/).

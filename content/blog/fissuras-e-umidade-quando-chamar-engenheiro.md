@@ -3,6 +3,7 @@ slug: fissuras-e-umidade-quando-chamar-engenheiro
 title: "Fissuras e umidade: quando chamar um engenheiro"
 description: Nem toda fissura é grave, mas algumas não podem esperar. Veja sinais de alerta e quando vale pedir um laudo técnico.
 date: 2026-10-30
+updated: 2026-12-09
 read: 4
 tags: [Laudos]
 ---
@@ -29,10 +30,10 @@ Rachaduras, mofo e manchas de umidade assustam. A boa notícia é que **nem tudo
 
 1. **Registre** o problema com fotos e datas.
 2. **Não cubra** com massa ou tinta antes de saber a causa.
-3. Peça uma **vistoria técnica** por engenheiro civil.
+3. Peça uma **[vistoria técnica](/laudos-tecnicos/)** por engenheiro civil.
 
 ## O laudo técnico
 
-O laudo identifica a causa, avalia a gravidade e indica a correção. Também serve como documento para venda, financiamento ou disputas, quando emitido com ART.
+O laudo identifica a causa, avalia a gravidade e indica a correção, que pode ser feita com [acompanhamento de engenheiro na obra](/execucao-de-obras/). Também serve como documento para venda, financiamento ou disputas, quando emitido com ART.
 
 Conheça o serviço de [laudos técnicos](/laudos-tecnicos/).

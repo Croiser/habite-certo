@@ -2,7 +2,7 @@
 slug: laudos-tecnicos
 order: 4
 nav: Laudos técnicos
-title: Laudos Técnicos e Vistoria de Imóveis em Foz do Iguaçu | Habite Certo
+title: Laudo Técnico de Imóveis em Foz do Iguaçu | Habite Certo
 description: Laudos técnicos de vistoria, estabilidade, patologias (fissuras e umidade) e avaliação de imóveis em Foz do Iguaçu, com ART emitida por engenheiro civil.
 keywords: laudo técnico, laudo de vistoria, laudo de estabilidade, fissuras, umidade, engenheiro civil Foz do Iguaçu
 eyebrow: Serviço

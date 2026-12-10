@@ -2,7 +2,7 @@
 slug: execucao-de-obras
 order: 6
 nav: Execução de obras
-title: Execução e Acompanhamento de Obras em Foz do Iguaçu | Habite Certo
+title: Execução de Obras em Foz do Iguaçu | Habite Certo
 description: Execução e acompanhamento técnico de obras residenciais e comerciais em Foz do Iguaçu com engenheiro civil responsável. Da fundação ao acabamento e Habite-se.
 keywords: execução de obras Foz do Iguaçu, acompanhamento de obra, engenheiro civil obra Foz do Iguaçu, construir casa Foz do Iguaçu
 eyebrow: Serviço

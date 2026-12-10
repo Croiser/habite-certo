@@ -2,7 +2,7 @@
 slug: regularizacao-de-imoveis
 order: 1
 nav: Regularização de imóveis
-title: Regularização de Imóveis em Foz do Iguaçu | Habite Certo Engenharia
+title: Regularização de Imóveis em Foz do Iguaçu | Habite Certo
 description: Regularização de imóveis em Foz do Iguaçu e região com engenheiro civil responsável. Levantamento, projeto, aprovação na prefeitura e averbação. Diagnóstico gratuito.
 keywords: regularização de imóveis Foz do Iguaçu, imóvel irregular, regularizar construção, engenheiro civil Foz do Iguaçu
 eyebrow: Serviço principal

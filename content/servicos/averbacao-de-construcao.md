@@ -2,7 +2,7 @@
 slug: averbacao-de-construcao
 order: 2
 nav: Averbação de construção
-title: Averbação de Construção em Foz do Iguaçu | Habite Certo Engenharia
+title: Averbação de Construção em Foz do Iguaçu | Habite Certo
 description: Averbação de construção na matrícula do imóvel em Foz do Iguaçu. Projeto, documentação e acompanhamento no cartório por engenheiro civil. Diagnóstico gratuito.
 keywords: averbação de construção, averbação de obra, averbar imóvel Foz do Iguaçu, matrícula do imóvel
 eyebrow: Serviço
