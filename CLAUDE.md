@@ -18,6 +18,7 @@ No ar em https://habitecerto.dodile.com.br · Repositório: https://github.com/C
 
 ## Páginas no ar
 - `/` home · `/blog/` (4 posts-modelo)
+- Páginas avulsas (`src/pages/*.html`, montadas no laço "PÁGINAS AVULSAS" de `build.mjs`): `/para-corretores/` (parceria com corretores e imobiliárias; termos da parceria a confirmar com o Giovani, sem prometer comissão) e `/checklist-documentos/` (checklist interativo salvo em localStorage, imprimível, envia pelo WhatsApp). Ambas linkadas no rodapé (coluna "Para você").
 - Landing pages: `/regularizacao-de-imoveis/`, `/averbacao-de-construcao/`, `/habite-se/`, `/laudos-tecnicos/`, `/execucao-de-obras/`, `/projetos-e-acessibilidade/` (menu enxuto, hero com cartão de diagnóstico, benefícios, 4 passos, FAQ, CTA e barra fixa de WhatsApp no celular).
 
 ## Infra (VPS Hostinger)
@@ -43,6 +44,7 @@ No ar em https://habitecerto.dodile.com.br · Repositório: https://github.com/C
 
 ## Conversão
 - Todos os CTAs usam `.wa-link` com `data-msg` (mensagem pré-preenchida do WhatsApp).
+- Origem: cada página tem `<body data-origem="...">` (parâmetro `origem` de `layout()`), e `app.js` acrescenta "(Vim pela página: ...)" à mensagem do WhatsApp para saber quais páginas trazem clientes.
 - Quiz de diagnóstico (3 perguntas) na home envia respostas no WhatsApp.
 
 ## Pendências (TODO)
@@ -52,6 +54,7 @@ No ar em https://habitecerto.dodile.com.br · Repositório: https://github.com/C
 - [ ] Logo em vetor (SVG) para substituir o PNG recortado
 - [ ] Decidir sobre `aggregateRating` (5,0/8) no JSON-LD: manter sincronizado com o Google ou remover
 - [ ] Depoimentos reais com autorização (hoje a seção só aponta para as avaliações do Google)
+- [ ] Giovani confirmar como funciona a parceria com corretores (texto de `/para-corretores/`)
 - [ ] Giovani revisar textos das landing pages e dos 4 posts (rascunhos sem dados inventados)
 - [ ] Converter posts reais do Instagram em artigos do blog
 - [ ] Google Business Profile vinculado ao site
