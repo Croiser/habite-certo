@@ -14,11 +14,12 @@ No ar em https://habitecerto.dodile.com.br · Repositório: https://github.com/C
 - Fonte: Montserrat em todo o site, hospedada em `public/assets/fonts/` (woff2 variável 400–900, latin + latin-ext, licença OFL). Sem Google Fonts: a CSP só permite `font-src 'self'`. Visual: glassmorphism, azul-marinho, scroll reveal, tilt 3D (desligados com `prefers-reduced-motion`). Logo oficial no topo (`src/partials/nav.html`, reaproveitado nas landing pages).
 - Atenção YAML: textos com `: ` no frontmatter precisam de aspas.
 - Auditoria completa (notas, top 10, roadmap): `docs/AUDITORIA.md`.
+- Sem parcerias: o cliente não quer página nem oferta de parceria com corretores/imobiliárias (página `/para-corretores/` removida em 2026-12-09).
 - Regra de conteúdo: nada de depoimentos, números, prazos ou garantias que não sejam comprovados pelo cliente.
 
 ## Páginas no ar
 - `/` home · `/blog/` (4 posts-modelo)
-- Páginas avulsas (`src/pages/*.html`, montadas no laço "PÁGINAS AVULSAS" de `build.mjs`): `/para-corretores/` (parceria com corretores e imobiliárias; termos da parceria a confirmar com o Giovani, sem prometer comissão) e `/checklist-documentos/` (checklist interativo salvo em localStorage, imprimível, envia pelo WhatsApp). Ambas linkadas no rodapé (coluna "Para você").
+- Páginas avulsas (`src/pages/*.html`, montadas no laço "PÁGINAS AVULSAS" de `build.mjs`): `/checklist-documentos/` (checklist interativo salvo em localStorage, imprimível, envia pelo WhatsApp). Linkada no rodapé (coluna "Para você").
 - Landing pages: `/regularizacao-de-imoveis/`, `/averbacao-de-construcao/`, `/habite-se/`, `/laudos-tecnicos/`, `/execucao-de-obras/`, `/projetos-e-acessibilidade/` (menu enxuto, hero com cartão de diagnóstico, benefícios, 4 passos, FAQ, CTA e barra fixa de WhatsApp no celular).
 
 ## Infra (VPS Hostinger)
@@ -54,7 +55,6 @@ No ar em https://habitecerto.dodile.com.br · Repositório: https://github.com/C
 - [ ] Logo em vetor (SVG) para substituir o PNG recortado
 - [ ] Decidir sobre `aggregateRating` (5,0/8) no JSON-LD: manter sincronizado com o Google ou remover
 - [ ] Depoimentos reais com autorização (hoje a seção só aponta para as avaliações do Google)
-- [ ] Giovani confirmar como funciona a parceria com corretores (texto de `/para-corretores/`)
 - [ ] Giovani revisar textos das landing pages e dos 4 posts (rascunhos sem dados inventados)
 - [ ] Converter posts reais do Instagram em artigos do blog
 - [ ] Google Business Profile vinculado ao site

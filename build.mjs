@@ -127,9 +127,6 @@ const today = new Date().toISOString().slice(0, 10);
 
 // PÁGINAS AVULSAS
 for (const pg of [
-  { slug: 'para-corretores', origem: 'Para corretores', lp: true, nome: 'Para corretores e imobiliárias',
-    title: 'Parceria para Corretores e Imobiliárias | Habite Certo',
-    description: 'Imóvel com construção não averbada ou sem Habite-se travando a venda? Indique para o engenheiro civil em Foz do Iguaçu. Diagnóstico gratuito pelo WhatsApp.' },
   { slug: 'checklist-documentos', origem: 'Checklist de documentos', nome: 'Checklist de documentos',
     title: 'Checklist de Documentos para Regularizar Imóvel | Habite Certo',
     description: 'Lista gratuita dos documentos para regularizar o seu imóvel. Marque o que já tem, imprima ou envie para o engenheiro pelo WhatsApp.' },
