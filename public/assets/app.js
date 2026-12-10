@@ -1,5 +1,7 @@
 const WA = '5545999960366';
-const waURL = m => `https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+// a página de origem vai junto na mensagem, para saber quais páginas trazem clientes
+const ORIGEM = document.body.dataset.origem;
+const waURL = m => `https://wa.me/${WA}?text=${encodeURIComponent(ORIGEM ? `${m}\n\n(Vim pela página: ${ORIGEM})` : m)}`;
 document.querySelectorAll('.wa-link').forEach(a => { a.href = waURL(a.dataset.msg || 'Olá!'); a.target = '_blank'; a.rel = 'noopener'; });
 document.getElementById('y').textContent = new Date().getFullYear();
 
@@ -71,4 +73,24 @@ if (quiz) {
   });
   back.addEventListener('click', () => go(i - 1));
   reset.addEventListener('click', () => { answers.length = 0; go(0); });
+}
+
+// checklist de documentos: progresso, salva no aparelho, imprime e envia no WhatsApp
+const ck = document.getElementById('checklist');
+if (ck) {
+  const boxes = [...ck.querySelectorAll('input[type=checkbox]')], KEY = 'hc-checklist';
+  const cnt = document.getElementById('ck-count'), cbar = document.getElementById('ck-bar'), cprog = ck.querySelector('.q-progress'), csend = document.getElementById('ck-send');
+  try { const saved = JSON.parse(localStorage.getItem(KEY) || '[]'); boxes.forEach(b => { b.checked = saved.includes(b.value); }); } catch { }
+  const upd = () => {
+    const have = boxes.filter(b => b.checked).map(b => b.value), miss = boxes.filter(b => !b.checked).map(b => b.value);
+    cnt.textContent = `${have.length} de ${boxes.length} itens`;
+    cbar.style.width = (have.length / boxes.length * 100) + '%'; cprog.setAttribute('aria-valuenow', have.length);
+    let m = 'Olá! Fiz o checklist de documentos no site.';
+    if (have.length) m += '\n\nJá tenho:\n• ' + have.join('\n• ');
+    if (miss.length) m += '\n\nAinda não tenho:\n• ' + miss.join('\n• ');
+    csend.href = waURL(m);
+    try { localStorage.setItem(KEY, JSON.stringify(have)); } catch { }
+  };
+  boxes.forEach(b => b.addEventListener('change', upd)); upd();
+  document.getElementById('ck-print').addEventListener('click', () => print());
 }

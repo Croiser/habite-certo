@@ -30,7 +30,7 @@ const footer = rd('src/partials/footer.html');
 const brand = nav.match(/<a href="\/" class="brand".*?<\/a>/s)[0];
 const lpNav = `<header class="nav"><div class="wrap"><nav class="bar glass" aria-label="Principal">${brand}<a class="btn btn-primary btn-sm wa-link" href="${waHref('Olá! Vim pela página do site e quero um diagnóstico gratuito.')}" data-msg="Olá! Vim pela página do site e quero um diagnóstico gratuito.">Falar no WhatsApp</a></nav></div></header>`;
 
-function layout({ title, description, urlPath, body, ld = [], keywords, ogType = 'website', lp = false }) {
+function layout({ title, description, urlPath, body, ld = [], keywords, ogType = 'website', lp = false, origem = '' }) {
   const url = SITE + urlPath;
   const ldTags = ld.map(j => `<script type="application/ld+json">\n${typeof j === 'string' ? j : JSON.stringify(j)}\n</script>`).join('\n');
   return `<!doctype html>
@@ -65,7 +65,7 @@ ${keywords ? `<meta name="keywords" content="${esc(keywords)}">\n` : ''}<link re
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 ${ldTags}
 </head>
-<body>
+<body${origem ? ` data-origem="${esc(origem)}"` : ''}>
 
 ${bg}
 
@@ -116,12 +116,28 @@ const today = new Date().toISOString().slice(0, 10);
 {
   const home = rd('src/pages/home.html');
   write('index.html', layout({
+    origem: 'Página inicial',
     title: 'Engenheiro Civil em Foz do Iguaçu | Habite Certo Engenharia',
     description: 'Regularização de imóveis em Foz do Iguaçu com engenheiro civil: averbação, Habite-se, laudos e projetos com ART. Diagnóstico gratuito pelo WhatsApp.',
     keywords: 'regularização de imóveis Foz do Iguaçu, averbação de construção, habite-se Foz do Iguaçu, engenheiro civil Foz do Iguaçu, laudo técnico',
     urlPath: '/', body: home, ld: [rd('src/pages/home.ld1.json'), rd('src/pages/home.ld2.json')],
   }));
   urls.push(['/', gitDate('src/pages', 'src/partials') || today, '1.0']);
+}
+
+// PÁGINAS AVULSAS
+for (const pg of [
+  { slug: 'para-corretores', origem: 'Para corretores', lp: true, nome: 'Para corretores e imobiliárias',
+    title: 'Parceria para Corretores e Imobiliárias | Habite Certo',
+    description: 'Imóvel com construção não averbada ou sem Habite-se travando a venda? Indique para o engenheiro civil em Foz do Iguaçu. Diagnóstico gratuito pelo WhatsApp.' },
+  { slug: 'checklist-documentos', origem: 'Checklist de documentos', nome: 'Checklist de documentos',
+    title: 'Checklist de Documentos para Regularizar Imóvel | Habite Certo',
+    description: 'Lista gratuita dos documentos para regularizar o seu imóvel. Marque o que já tem, imprima ou envie para o engenheiro pelo WhatsApp.' },
+]) {
+  const p = `/${pg.slug}/`, src = `src/pages/${pg.slug}.html`;
+  write(`${pg.slug}/index.html`, layout({ title: pg.title, description: pg.description, urlPath: p, body: rd(src), lp: pg.lp, origem: pg.origem,
+    ld: [breadcrumbLd([['Início', '/'], [pg.nome, p]])] }));
+  urls.push([p, gitDate(src) || today, '0.7']);
 }
 
 // SERVIÇOS
@@ -133,7 +149,7 @@ for (const s of servicos) {
   const related = (s.related || []).map(r => servicos.find(x => x.slug === r)).filter(Boolean);
   const body = lpBody(s, { esc, waHref, related });
   write(`${s.slug}/index.html`, layout({
-    title: s.title, description: s.description, keywords: s.keywords, urlPath: p, body, lp: true,
+    title: s.title, description: s.description, keywords: s.keywords, urlPath: p, body, lp: true, origem: s.nav || s.h1,
     ld: [breadcrumbLd(trail), { '@context': 'https://schema.org', '@type': 'Service', name: s.h1, description: s.description, areaServed: 'Foz do Iguaçu, PR', provider: { '@type': 'ProfessionalService', name: 'Habite Certo Engenharia e Regularizações', url: SITE + '/', telephone: '+55-45-99996-0366' } }, ...(faq.length ? [faqLd(faq)] : [])],
   }));
   urls.push([p, gitDate(s.src, 'lp.mjs') || today, '0.9']);
@@ -156,7 +172,7 @@ ${crumbs(trail)}
 ${more.length ? `<section class="page-body"><div class="wrap narrow"><div class="head"><h2>Continue lendo</h2></div><div class="cards">${more.map(r => `<a class="card glass" href="/blog/${r.slug}/"><h3>${esc(r.title)}</h3><p>${esc(r.description)}</p><span class="more">Ler artigo →</span></a>`).join('')}</div></div></section>` : ''}
 ${cta('Seu imóvel está regular?', 'Mande a matrícula ou o IPTU pelo WhatsApp e receba uma orientação do engenheiro, sem compromisso.', msg)}`;
   write(`blog/${post.slug}/index.html`, layout({
-    title: (post.title + ' | Habite Certo').length > 60 ? post.title : `${post.title} | Habite Certo`, description: post.description, urlPath: p, body, ogType: 'article',
+    title: (post.title + ' | Habite Certo').length > 60 ? post.title : `${post.title} | Habite Certo`, description: post.description, urlPath: p, body, ogType: 'article', origem: 'Artigo: ' + post.title,
     ld: [breadcrumbLd(trail), { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.description, datePublished: new Date(post.date).toISOString(), dateModified: new Date(post.updated || post.date).toISOString(), mainEntityOfPage: SITE + p, image: SITE + '/og-image.png', author: { '@type': 'Person', name: 'Giovani Geraldo da Silva', jobTitle: 'Engenheiro Civil', identifier: 'CREA-PR 136651/D', url: SITE + '/#sobre' }, publisher: { '@type': 'Organization', name: 'Habite Certo Engenharia e Regularizações', url: SITE + '/' } }],
   }));
   urls.push([p, new Date(post.updated || post.date).toISOString().slice(0, 10), '0.7']);
@@ -171,7 +187,7 @@ ${crumbs(trail)}
 </div></section>
 <section class="page-body"><div class="wrap narrow"><div class="cards one">${posts.map(r => `<a class="card glass" href="/blog/${r.slug}/"><span class="tagline">${esc((r.tags && r.tags[0]) || 'Artigo')} · ${fmtDate(r.date)}</span><h3>${esc(r.title)}</h3><p>${esc(r.description)}</p><span class="more">Ler artigo →</span></a>`).join('')}</div></div></section>
 ${cta('Ficou com dúvida?', 'Fale direto com o engenheiro pelo WhatsApp e tire a sua dúvida sobre regularização.', 'Olá! Vim pelo blog e tenho uma dúvida sobre regularização de imóvel.')}`;
-  write('blog/index.html', layout({ title: 'Blog sobre Regularização de Imóveis | Habite Certo', description: 'Artigos sobre regularização de imóveis, averbação, Habite-se, laudos técnicos e obras, escritos por engenheiro civil de Foz do Iguaçu.', urlPath: '/blog/', body, ld: [breadcrumbLd(trail)] }));
+  write('blog/index.html', layout({ origem: 'Blog', title: 'Blog sobre Regularização de Imóveis | Habite Certo', description: 'Artigos sobre regularização de imóveis, averbação, Habite-se, laudos técnicos e obras, escritos por engenheiro civil de Foz do Iguaçu.', urlPath: '/blog/', body, ld: [breadcrumbLd(trail)] }));
   urls.push(['/blog/', gitDate('content/blog') || today, '0.8']);
   const items = posts.map(r => `<item><title>${esc(r.title)}</title><link>${SITE}/blog/${r.slug}/</link><guid>${SITE}/blog/${r.slug}/</guid><pubDate>${new Date(r.date).toUTCString()}</pubDate><description>${esc(r.description)}</description></item>`).join('');
   write('blog/feed.xml', `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Blog Habite Certo</title><link>${SITE}/blog/</link><description>Regularização de imóveis em Foz do Iguaçu</description><language>pt-BR</language>${items}</channel></rss>`);
