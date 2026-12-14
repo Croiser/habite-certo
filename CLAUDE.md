@@ -51,7 +51,8 @@ No ar em https://habitecerto.dodile.com.br · Repositório: https://github.com/C
 ## Pendências (TODO)
 - [ ] Ativar Force SSL + HSTS no Proxy Host do Nginx Proxy Manager (`http://` ainda não redireciona)
 - [ ] Trocar a senha do Nginx Proxy Manager (exposta em chat)
-- [ ] Foto profissional do Giovani (hoje o card "Quem assina" usa o logo) e fotos reais de obras para reativar o portfólio (oculto em `src/pages/home.html`)
+- [ ] Foto profissional do Giovani (hoje o card "Quem assina" usa o logo)
+- [ ] Seção "Nas obras" (`#obras` na home, `public/assets/obras/*.webp`): 4 fotos recortadas dos posts do Instagram (640px). Giovani confirmar que são obras dele e mandar os originais para trocar por versões nítidas
 - [ ] Logo em vetor (SVG) para substituir o PNG recortado
 - [ ] Decidir sobre `aggregateRating` (5,0/8) no JSON-LD: manter sincronizado com o Google ou remover
 - [ ] Depoimentos reais com autorização (hoje a seção só aponta para as avaliações do Google)

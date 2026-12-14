@@ -334,3 +334,14 @@ footer li{list-style:none;margin-bottom:6px}
   .ck legend,.ck label b,.ck-top strong{color:#111!important}.ck label span,.ck-note{color:#333!important}
   .ck .q-progress{display:none}
 }
+
+/* OBRAS (fotos do Instagram) */
+.obras{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:start}
+.obras figure{margin:0;padding:8px;overflow:hidden}
+.obras img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:calc(var(--radius) - 8px);transition:transform .5s}
+.obras figure:hover img{transform:scale(1.04)}
+.obras figcaption{padding:12px 8px 6px;font-weight:700;font-size:.95rem}
+.obras-mais{text-align:center;margin-top:32px}
+@media (max-width:1000px){.obras{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.obras{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.obras img{transition:none}.obras figure:hover img{transform:none}}
