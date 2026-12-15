@@ -20,7 +20,9 @@ Domínio oficial https://habitecerto.com.br (por enquanto só a página "Em cons
 ## Páginas no ar
 - `/` home · `/blog/` (4 posts-modelo)
 - Páginas avulsas (`src/pages/*.html`, montadas no laço "PÁGINAS AVULSAS" de `build.mjs`): `/checklist-documentos/` (checklist interativo salvo em localStorage, imprimível, envia pelo WhatsApp). Linkada no rodapé (coluna "Para você").
-- Landing pages: `/regularizacao-de-imoveis/`, `/averbacao-de-construcao/`, `/habite-se/`, `/laudos-tecnicos/`, `/execucao-de-obras/`, `/projetos-e-acessibilidade/` (menu enxuto, hero com cartão de diagnóstico, benefícios, 4 passos, FAQ, CTA e barra fixa de WhatsApp no celular).
+- Landing pages: `/projeto-arquitetonico/` (galeria de renders ilustrativos em `public/assets/projetos/`), `/regularizacao-de-imoveis/`, `/averbacao-de-construcao/`, `/habite-se/`, `/laudos-tecnicos/`, `/execucao-de-obras/`, `/projetos-e-acessibilidade/` (menu enxuto, hero com cartão de diagnóstico, galeria opcional, benefícios, 4 passos, FAQ, CTA e barra fixa de WhatsApp no celular). Galeria: frontmatter `gallery` (src, w, h, alt, cap, big), `galleryTitle`, `galleryNote`, `galleryId`, `galleryMosaic`.
+- Cards de Serviços da home: 01 Projeto Arquitetônico (com imagem), 02 Regularização e Averbação (links para regularização, averbação e Habite-se), 03 Laudos, 04 Acessibilidade PCD, 05 Execução de Obras + card de CTA. Habite-se não é mais card (pedido do cliente), mas a página continua.
+- Fotos reais de obra ficam só em `/execucao-de-obras/` (mosaico), não na home.
 
 ## Infra (VPS Hostinger)
 - VPS id `1386409` (AlmaLinux 10, IP `187.77.45.37`), compartilhada com ~15 outros apps. Não mexer nos demais projetos Docker.
@@ -55,7 +57,8 @@ Domínio oficial https://habitecerto.com.br (por enquanto só a página "Em cons
 ## Pendências (TODO)
 - [ ] Trocar a senha do Nginx Proxy Manager (exposta em chat)
 - [ ] Foto profissional do Giovani (hoje o card "Quem assina" usa o logo)
-- [ ] Seção "Nas obras" (`#obras` na home, `public/assets/obras/*.webp`): 4 fotos recortadas dos posts do Instagram (640px). Giovani confirmar que são obras dele e mandar os originais para trocar por versões nítidas
+- [ ] Galeria de obras (`/execucao-de-obras/#obras`, `public/assets/obras/*.webp`): 4 fotos recortadas do Instagram (640px) + casa concluída. Giovani confirmar que são obras dele e mandar os originais
+- [ ] Giovani confirmar se os renders (fachada moderna, capela) são projetos dele (hoje marcados como ilustrativos)
 - [ ] Logo em vetor (SVG) para substituir o PNG recortado
 - [ ] Decidir sobre `aggregateRating` (5,0/8) no JSON-LD: manter sincronizado com o Google ou remover
 - [ ] Depoimentos reais com autorização (hoje a seção só aponta para as avaliações do Google)

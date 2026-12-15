@@ -10,7 +10,39 @@ h1: Execução e acompanhamento de obras em Foz do Iguaçu
 lead: Sua obra acompanhada de perto por engenheiro civil em cada etapa, da fundação e impermeabilização de baldrame até o acabamento e a documentação final.
 waMsg: Olá! Quero conversar sobre a execução ou acompanhamento de uma obra.
 faqTitle: Perguntas sobre execução de obras
-related: [projetos-e-acessibilidade, habite-se]
+related: [projeto-arquitetonico, habite-se, laudos-tecnicos]
+galleryId: obras
+galleryEyebrow: Nas obras
+galleryTitle: Engenharia que sai do projeto
+galleryNote: Acompanhamento técnico em cada etapa, da alvenaria às instalações, até a casa pronta.
+galleryMosaic: true
+gallery:
+  - src: /assets/obras/casa-entregue.webp
+    w: 1000
+    h: 1176
+    big: true
+    alt: Casa térrea moderna concluída, com fachada cinza, esquadrias pretas e gramado
+    cap: Obra concluída
+  - src: /assets/obras/obra-alvenaria-1.webp
+    w: 516
+    h: 235
+    alt: Casa em construção com paredes de tijolo e betoneira no canteiro
+    cap: Alvenaria em andamento
+  - src: /assets/obras/obra-alvenaria-2.webp
+    w: 516
+    h: 240
+    alt: Obra residencial com vigas e paredes de tijolo em execução
+    cap: Estrutura e vedação
+  - src: /assets/obras/obra-concretagem.webp
+    w: 295
+    h: 205
+    alt: Caminhão-bomba concretando a laje de uma obra
+    cap: Concretagem de laje
+  - src: /assets/obras/obra-instalacoes.webp
+    w: 512
+    h: 365
+    alt: Parede de tijolos com tubulações de elétrica, internet e HDMI embutidas
+    cap: Instalações embutidas
 faq:
   - q: Por que contratar engenheiro para acompanhar a execução da obra?
     a: "O acompanhamento técnico garante que a construção siga o projeto e as normas técnicas em etapas críticas, como fundação, estrutura e impermeabilização, evitando desperdício de material, retrabalho e patologias futuras."

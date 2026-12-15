@@ -25,6 +25,10 @@ ${wa('Enviar pelo WhatsApp', 'btn btn-primary full')}
 <small>Diagnóstico inicial gratuito, sem compromisso.</small>
 </aside>
 </div></section>
+${s.gallery ? `<section class="lp-sec" id="${s.galleryId || 'galeria'}"><div class="wrap">
+<div class="head"><span class="eyebrow">${esc(s.galleryEyebrow || 'Galeria')}</span><h2>${esc(s.galleryTitle || '')}</h2>${s.galleryNote ? `<p>${esc(s.galleryNote)}</p>` : ''}</div>
+<div class="obras${s.galleryMosaic ? ' mosaic' : ''}">${s.gallery.map((g, i) => `<figure class="glass${g.big ? ' big' : ''}"><img src="${g.src}" alt="${esc(g.alt)}" width="${g.w}" height="${g.h}" loading="${i < 2 ? 'eager' : 'lazy'}"><figcaption>${esc(g.cap)}</figcaption></figure>`).join('')}</div>
+</div></section>` : ''}
 <section class="lp-sec"><div class="wrap">
 <div class="head"><span class="eyebrow">Vantagens</span><h2>O que você ganha</h2></div>
 <div class="lp-benefits">${s.benefits.map((b, i) => `<article class="glass"><span class="n">${i + 1}</span><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p></article>`).join('')}</div>
