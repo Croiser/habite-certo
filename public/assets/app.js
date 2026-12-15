@@ -3,6 +3,12 @@ const WA = '5545999960366';
 const ORIGEM = document.body.dataset.origem;
 const waURL = m => `https://wa.me/${WA}?text=${encodeURIComponent(ORIGEM ? `${m}\n\n(Vim pela página: ${ORIGEM})` : m)}`;
 document.querySelectorAll('.wa-link').forEach(a => { a.href = waURL(a.dataset.msg || 'Olá!'); a.target = '_blank'; a.rel = 'noopener'; });
+
+// contador de cliques no WhatsApp: sem cookies e sem IP (o nginx registra só data e página)
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="https://wa.me/"]');
+  if (a && navigator.sendBeacon) navigator.sendBeacon('/c?p=' + encodeURIComponent(ORIGEM || location.pathname) + '&b=' + encodeURIComponent((a.textContent || '').trim().slice(0, 40)));
+});
 document.getElementById('y').textContent = new Date().getFullYear();
 
 // reveal on scroll
@@ -19,7 +25,7 @@ const co = new IntersectionObserver(es => es.forEach(e => {
 document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
 
 // cursor glow + spotlight on service cards
-const glow = document.querySelector('.cursor-glow');
+const glow = null; // brilho do mouse removido (visual menos "template")
 const fine = matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (glow && !fine) glow.style.display = 'none';
 addEventListener('pointermove', e => { if (fine && glow) { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; } });
@@ -27,15 +33,6 @@ document.querySelectorAll('.svc').forEach(c => c.addEventListener('pointermove',
   const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
 }));
 
-// 3D tilt hero card
-const tilt = document.getElementById('tilt');
-if (fine && tilt) {
-  tilt.addEventListener('pointermove', e => {
-    const r = tilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    tilt.style.transform = `perspective(900px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
-  });
-  tilt.addEventListener('pointerleave', () => tilt.style.transform = '');
-}
 
 // nav: mobile menu toggle (sem onclick inline, compatível com CSP)
 const menu = document.getElementById('menu'), mbtn = document.querySelector('.menu-btn');

@@ -11,7 +11,7 @@ Domínio oficial https://habitecerto.com.br (por enquanto só a página "Em cons
 - Blog: `content/blog/*.md` (frontmatter: slug, title, description, date, read, tags; `draft: true` oculta). Gera `/blog/`, posts e `/blog/feed.xml`.
 - `build.mjs` também gera `sitemap.xml`, `robots.txt`, `404.html`, JSON-LD (Service, FAQPage, BlogPosting, BreadcrumbList).
 - CSS/JS/imagens em `public/` (`assets/style.css`, `assets/app.js`, `og-image.png`, `assets/logo-habite-certo.png`, `favicon.ico`, `favicon-48.png`, `favicon-512.png`, `apple-touch-icon.png`). `legacy/` = versão antiga de arquivo único (fora do build).
-- Fonte: Montserrat em todo o site, hospedada em `public/assets/fonts/` (woff2 variável 400–900, latin + latin-ext, licença OFL). Sem Google Fonts: a CSP só permite `font-src 'self'`. Visual: glassmorphism, azul-marinho, scroll reveal, tilt 3D (desligados com `prefers-reduced-motion`). Logo oficial no topo (`src/partials/nav.html`, reaproveitado nas landing pages).
+- Fonte: Montserrat em todo o site, hospedada em `public/assets/fonts/` (woff2 variável 400–900, latin + latin-ext, licença OFL). Sem Google Fonts: a CSP só permite `font-src 'self'`. Visual: glassmorphism, azul-marinho, scroll reveal (desligado com `prefers-reduced-motion`). Brilho do mouse, tilt 3D e faixa rolando foram removidos (menos cara de template); títulos sem caixa-alta. Topo da home: `public/assets/hero-foz.webp` (ilustração de Foz com o marcador). Logo oficial no topo (`src/partials/nav.html`, reaproveitado nas landing pages).
 - Atenção YAML: textos com `: ` no frontmatter precisam de aspas.
 - Auditoria completa (notas, top 10, roadmap): `docs/AUDITORIA.md`.
 - Sem parcerias: o cliente não quer página nem oferta de parceria com corretores/imobiliárias (página `/para-corretores/` removida em 2026-12-09).
@@ -31,8 +31,11 @@ Domínio oficial https://habitecerto.com.br (por enquanto só a página "Em cons
 - Domínio `habitecerto.com.br` (titular: Giovani, Registro.br, expira 12/01/2028): DNS do próprio Registro.br, registros A `@` e `www` -> `187.77.45.37`.
 - HTTPS: Nginx Proxy Manager (container `nginx-proxy-manager`) tem 2 Proxy Hosts -> `http://187.77.45.37:3200`, ambos com Let's Encrypt, Force SSL e HTTP/2: `habitecerto.dodile.com.br` e `habitecerto.com.br` + `www` (este com HSTS).
 - O painel do NPM só escuta em `127.0.0.1:81` na VPS (seguro, não abrir para a internet). Para usar: túnel `ssh -N -L 8181:127.0.0.1:81 root@187.77.45.37` e abrir `http://localhost:8181` (o usuário faz o login).
-- `nginx.conf` tem 2 server{}: o padrão (homologação, site completo, `X-Robots-Tag: noindex`) e o de `habitecerto.com.br`/`www`, que serve só `dist/em-construcao/index.html` (gerada no `build.mjs`) e manda qualquer outro caminho para `/`.
-- Lançamento no domínio oficial: trocar `SITE` em `build.mjs` para `https://habitecerto.com.br`, remover o server{} "em construção" do `nginx.conf`, fazer a homologação redirecionar (301) para o oficial ou manter com noindex, e enviar o sitemap novo ao Search Console.
+- `nginx.conf` tem 3 server{}: `habitecerto.com.br` (por enquanto só `dist/em-construcao/index.html`, gerada no `build.mjs`; qualquer outro caminho volta para `/`), o padrão `_` (homologação habitecerto.dodile.com.br, site completo, `X-Robots-Tag: noindex`) e `www.habitecerto.com.br` (301 para o domínio sem www).
+- `SITE` em `build.mjs` já é `https://habitecerto.com.br` (canonical, sitemap, og), mesmo na homologação.
+- LANÇAMENTO (só quando o usuário mandar): copiar `deploy/nginx-lancamento.conf` por cima de `nginx.conf` (já testado com `nginx -t`), opcionalmente remover o bloco "EM CONSTRUÇÃO" do `build.mjs`, push, reiniciar 2 vezes, conferir e enviar o sitemap ao Search Console.
+- Contador de cliques no WhatsApp: `app.js` manda beacon para `/c?p=<página>&b=<botão>`; o nginx do domínio oficial grava só data, página e botão (sem IP) em `/var/log/nginx/wa.log`. Ler: `ssh root@187.77.45.37 docker exec habitecerto-site cat /var/log/nginx/wa.log`. A homologação não conta.
+- Backup do site antes das melhorias de SEO/marketing: tag/branch `backup-antes-melhorias-2026-12-15` no GitHub.
 - Portas fora de 80/443 não são acessíveis de fora (firewall); só o NPM alcança a 3200.
 - Atualizar o site: `git push` na `main` e reiniciar o projeto `habitecerto` (operação `vps_docker_restart`); o `builder` reroda e o nginx serve o conteúdo novo. O restart não espera o builder: se o `nginx.conf` mudou, reinicie 2 vezes para o nginx carregar a conf nova. A API às vezes devolve erro 500 mesmo reiniciando; confira com `vps_docker_containers`.
 - Limites da API Hostinger: `vps_docker_create` aceita no máximo 8192 caracteres de compose e NÃO faz `docker build` (por isso o container `builder`). Não existe upload de arquivos nem exec; transcrever arquivos grandes pela conversa corrompe base64 (já causou 502).
@@ -60,13 +63,15 @@ Domínio oficial https://habitecerto.com.br (por enquanto só a página "Em cons
 - [ ] Galeria de obras (`/execucao-de-obras/#obras`, `public/assets/obras/*.webp`): 4 fotos recortadas do Instagram (640px) + casa concluída. Giovani confirmar que são obras dele e mandar os originais
 - [ ] Giovani confirmar se os renders (fachada moderna, capela) são projetos dele (hoje marcados como ilustrativos)
 - [ ] Logo em vetor (SVG) para substituir o PNG recortado
-- [ ] Decidir sobre `aggregateRating` (5,0/8) no JSON-LD: manter sincronizado com o Google ou remover
 - [ ] Depoimentos reais com autorização (hoje a seção só aponta para as avaliações do Google)
+- [ ] Textos exclusivos para cada página de serviço e artigos com as perguntas reais do WhatsApp
+- [ ] Rodapé com CNPJ, endereço/área, horário, e-mail @habitecerto.com.br e link da consulta pública do CREA-PR (dados do Giovani)
+- [ ] Decidir a ordem dos cards: Regularização ou Projeto Arquitetônico em primeiro
 - [ ] Giovani revisar textos das landing pages e dos 4 posts (rascunhos sem dados inventados)
 - [ ] Converter posts reais do Instagram em artigos do blog
 - [ ] Google Business Profile vinculado ao site
 - [ ] Enviar `sitemap.xml` ao Google Search Console
-- [ ] Lançar o site completo em habitecerto.com.br (hoje: página "Em construção")
+- [ ] Lançar o site completo em habitecerto.com.br quando o usuário mandar (hoje: página "Em construção")
 - [x] Domínio habitecerto.com.br com HTTPS; Force SSL nos dois domínios; homologação fora do Google
 - [x] CREA real (CREA-PR 136651/D) no site e no JSON-LD
 - [x] Auditoria aplicada: removidos depoimentos fictícios, números provisórios, "resultado garantido", prazo de 24h e Financiamento CAIXA

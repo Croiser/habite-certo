@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 const ver = f => crypto.createHash('sha1').update(fs.readFileSync(path.join('public', f))).digest('hex').slice(0, 8);
 const CSS_V = ver('assets/style.css'), JS_V = ver('assets/app.js');
 
-const SITE = 'https://habitecerto.dodile.com.br';
+const SITE = 'https://habitecerto.com.br';
 const WA = '5545999960366';
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'dist');
@@ -191,7 +191,7 @@ ${cta('Ficou com dúvida?', 'Fale direto com o engenheiro pelo WhatsApp e tire a
 }
 
 // EM CONSTRUÇÃO: página única servida em habitecerto.com.br (o nginx manda todo o resto para cá).
-// O site completo fica em habitecerto.dodile.com.br, como homologação.
+// Usada enquanto o lançamento não é liberado. O site completo fica em habitecerto.dodile.com.br (homologação).
 {
   const OFICIAL = 'https://habitecerto.com.br';
   const msg = 'Olá! Vim pelo site habitecerto.com.br e quero um diagnóstico gratuito do meu imóvel.';

@@ -1,24 +1,131 @@
 {
   "@context": "https://schema.org",
-  "@type": ["ProfessionalService","LocalBusiness"],
+  "@type": [
+    "ProfessionalService",
+    "LocalBusiness"
+  ],
   "name": "Habite Certo Engenharia e Regularizações",
   "description": "Regularização de imóveis, averbação, Habite-se, projetos, laudos e execução de obras em Foz do Iguaçu e região.",
-  "url": "https://habitecerto.dodile.com.br/",
+  "url": "https://habitecerto.com.br/",
   "telephone": "+55-45-99996-0366",
-  "contactPoint": {"@type":"ContactPoint","telephone":"+55-45-99996-0366","contactType":"Customer Service","areaServed":"BR"},
-  "image": "https://habitecerto.dodile.com.br/og-image.png",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+55-45-99996-0366",
+    "contactType": "Customer Service",
+    "areaServed": "BR"
+  },
+  "image": "https://habitecerto.com.br/og-image.png",
   "priceRange": "$$",
-  "address": {"@type":"PostalAddress","addressLocality":"Foz do Iguaçu","addressRegion":"PR","addressCountry":"BR"},
-  "geo": {"@type":"GeoCoordinates","latitude":-25.5163,"longitude":-54.5854},
-  "areaServed": [{"@type":"City","name":"Foz do Iguaçu"},{"@type":"City","name":"Santa Terezinha de Itaipu"},{"@type":"City","name":"São Miguel do Iguaçu"},{"@type":"City","name":"Medianeira"},{"@type":"City","name":"Itaipulândia"},{"@type":"City","name":"Missal"}],
-  "sameAs": ["https://www.instagram.com/habite.certo/"],
-  "founder": {"@type":"Person","name":"Giovani Geraldo da Silva","jobTitle":"Engenheiro Civil","identifier":"CREA-PR 136651/D"},
-  "hasOfferCatalog": {"@type":"OfferCatalog","name":"Serviços","itemListElement":[
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Regularização de imóveis"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Averbação de construção"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Habite-se"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Execução de obras"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Laudos técnicos"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Projetos arquitetônicos e de acessibilidade"}}
-  ]}
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Foz do Iguaçu",
+    "addressRegion": "PR",
+    "addressCountry": "BR"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": -25.5163,
+    "longitude": -54.5854
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Foz do Iguaçu"
+    },
+    {
+      "@type": "City",
+      "name": "Santa Terezinha de Itaipu"
+    },
+    {
+      "@type": "City",
+      "name": "São Miguel do Iguaçu"
+    },
+    {
+      "@type": "City",
+      "name": "Medianeira"
+    },
+    {
+      "@type": "City",
+      "name": "Itaipulândia"
+    },
+    {
+      "@type": "City",
+      "name": "Missal"
+    }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/habite.certo/"
+  ],
+  "founder": {
+    "@type": "Person",
+    "@id": "https://habitecerto.com.br/#giovani",
+    "name": "Giovani Geraldo da Silva",
+    "jobTitle": "Engenheiro Civil",
+    "identifier": "CREA-PR 136651/D",
+    "url": "https://habitecerto.com.br/#sobre",
+    "sameAs": [
+      "https://www.instagram.com/eng.giovanisilva/"
+    ],
+    "worksFor": {
+      "@id": "https://habitecerto.com.br/#empresa"
+    }
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Serviços",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Projeto arquitetônico e projetos complementares",
+          "url": "https://habitecerto.com.br/projeto-arquitetonico/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Regularização de imóveis"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Averbação de construção"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Habite-se"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Execução de obras"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Laudos técnicos"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Projetos de acessibilidade PCD (NBR 9050)"
+        }
+      }
+    ]
+  },
+  "@id": "https://habitecerto.com.br/#empresa",
+  "logo": "https://habitecerto.com.br/assets/logo-habite-certo.png"
 }
