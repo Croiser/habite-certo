@@ -190,6 +190,64 @@ ${cta('Ficou com dúvida?', 'Fale direto com o engenheiro pelo WhatsApp e tire a
   write('blog/feed.xml', `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Blog Habite Certo</title><link>${SITE}/blog/</link><description>Regularização de imóveis em Foz do Iguaçu</description><language>pt-BR</language>${items}</channel></rss>`);
 }
 
+// EM CONSTRUÇÃO: página única servida em habitecerto.com.br (o nginx manda todo o resto para cá).
+// O site completo fica em habitecerto.dodile.com.br, como homologação.
+{
+  const OFICIAL = 'https://habitecerto.com.br';
+  const msg = 'Olá! Vim pelo site habitecerto.com.br e quero um diagnóstico gratuito do meu imóvel.';
+  const t = 'Habite Certo Engenharia e Regularizações | Site em construção';
+  const d = 'Regularização de imóveis em Foz do Iguaçu com engenheiro civil (CREA-PR 136651/D). Nosso site está em construção: fale com a gente pelo WhatsApp.';
+  write('em-construcao/index.html', `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(t)}</title>
+<meta name="description" content="${esc(d)}">
+<link rel="canonical" href="${OFICIAL}/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="${esc(t)}">
+<meta property="og:description" content="${esc(d)}">
+<meta property="og:url" content="${OFICIAL}/">
+<meta property="og:image" content="${OFICIAL}/og-image.png?v=3">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=${CSS_V}">
+<style>
+.soon{min-height:100vh;display:grid;place-items:center;padding:40px 20px;text-align:center}
+.soon .card{max-width:640px;padding:48px 36px}
+.soon .logo{width:min(320px,80%);height:auto;margin:0 auto 28px;display:block}
+.soon h1{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:900;text-transform:uppercase;margin:14px 0}
+.soon p{color:var(--muted);font-size:1.05rem;margin:0 0 26px}
+.soon .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.soon small{display:block;margin-top:28px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+${bg}
+<main class="soon">
+  <div class="card glass">
+    <img class="logo" src="/assets/logo-habite-certo.png" alt="Habite Certo Engenharia e Regularizações">
+    <span class="eyebrow">Site em construção</span>
+    <h1>Seu imóvel do jeito certo!</h1>
+    <p>Estamos preparando o nosso novo site. Enquanto isso, a gente atende você pelo WhatsApp: regularização de imóveis, averbação, Habite-se, laudos e projetos em Foz do Iguaçu e região.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="${waHref(msg)}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/habite.certo/" target="_blank" rel="noopener">Ver o Instagram</a>
+    </div>
+    <small>Eng. Civil Giovani Geraldo da Silva · CREA-PR 136651/D</small>
+  </div>
+</main>
+</body>
+</html>
+`);
+}
+
 // 404, sitemap, robots
 write('404.html', layout({ title: 'Página não encontrada | Habite Certo', description: 'Página não encontrada.', urlPath: '/404.html', body: `<section class="page-hero"><div class="wrap narrow"><h1>Página não encontrada</h1><p class="lead">O endereço que você tentou abrir não existe mais ou mudou de lugar.</p><div class="ctas"><a class="btn btn-primary" href="/">Voltar ao início</a><a class="btn btn-ghost" href="/blog/">Ver o blog</a></div></div></section>` }).replace('index, follow', 'noindex'));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u[0]}</loc><lastmod>${u[1]}</lastmod><priority>${u[2]}</priority></url>`).join('\n')}\n</urlset>\n`);
